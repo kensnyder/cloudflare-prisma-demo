@@ -1,0 +1,54 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Stores a user who may log in, manage users, add/edit markings, chat with AI
+model User {
+  id           Int       @id @default(autoincrement())
+  uuid         String    @unique @default(uuid()) @db.Uuid
+  email        String    @unique @map("email")
+  first        String    @map("first")
+  last         String    @map("last")
+  plan         String    @map("plan") // The tier of payment and features
+  externalRef  String?   @map("external_ref") // Id of an integrated external system
+  // audit
+  createdDay   DateTime  @default(now()) @map("created_day") @db.Date
+  createdAt    DateTime  @default(now()) @map("created_at")
+  createdById  Int?      @map("created_by_id")
+  createdBy    User?     @relation("createdBy", fields: [createdById], references: [id])
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  updatedById  Int?      @map("updated_by_id")
+  updatedBy    User?     @relation("updatedBy", fields: [updatedById], references: [id])
+  deletedAt    DateTime? @map("deleted_at")
+  deletedById  Int?      @map("deleted_by_id")
+  deletedBy    User?     @relation("deletedBy", fields: [deletedById], references: [id])
+  // relationships
+  createdUsers User[]    @relation("createdBy")
+  updatedUsers User[]    @relation("updatedBy")
+  deletedUsers User[]    @relation("deletedBy")
+
+  // indexes
+  @@index([first])
+  @@index([last])
+  @@index([plan])
+  @@index([externalRef])
+  @@index([createdDay])
+  @@index([createdAt])
+  @@index([deletedAt])
+  @@map("user")
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  uuid      String   @unique @default(uuid()) @db.Uuid
+  question  String   @map("question")
+  answer    String   @map("answer")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("vote")
+}

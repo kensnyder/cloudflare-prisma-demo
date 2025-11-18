@@ -1,0 +1,136 @@
+:root {
+  --color-primary: #6da1ff;
+  --color-background: #2a2a2a;
+  --color-text: white;
+  --font-body-family: Helvetica, Arial, sans-serif;
+  --font-headline-family: Helvetica, Arial, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  font-optical-sizing: auto;
+}
+body {
+  margin: 0;
+  padding: 30px;
+}
+body,
+input,
+textarea,
+select {
+  box-sizing: border-box;
+  font-family: var(--font-body-family), serif;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-headline-family), sans-serif;
+  margin-top: 1.4em;
+  margin-bottom: 0.7em;
+}
+h1 {
+  margin-top: 0;
+}
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+li {
+  margin-top: 0.5em;
+}
+ol,
+ul {
+  margin: 0;
+  padding-left: 2.75ch;
+}
+p {
+  margin: 0.9em 0;
+}
+hr {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--color-primary);
+  margin: 0.9em 0;
+}
+blockquote {
+  margin: 0.9em 2.75ch;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid #666;
+  padding: 0.3em 1em;
+  text-align: left;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 15px;
+}
+input[type="text"],
+textarea {
+  padding: 0.5em;
+  border: 1px solid var(--color-primary);
+  outline: none;
+  border-radius: 3px;
+  font-family: var(--font-headline-family), sans-serif;
+  font-weight: 300;
+  margin: 0;
+  display: block;
+  min-width: 500px;
+}
+textarea {
+  display: block;
+}
+input[type="text"]:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+}
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+legend {
+  line-height: 1.05;
+  font-weight: 300;
+  margin-bottom: 0.5em;
+  font-size: 0.9rem;
+}
+label,
+.faux-label {
+  line-height: 1.05;
+  font-size: 0.9rem;
+}
+pre {
+  padding: 9px;
+  font-size: 12px;
+  font-family: Monaco, Consolas, monospace;
+}
+button {
+  padding: 0 0.75em;
+  height: 32px;
+  font-size: 0.9rem;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: 5px;
+  color: white;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.33em;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 250ms ease-in-out;
+}
+button[disabled],
+button[disabled]:hover,
+button[disabled]:focus {
+  cursor: not-allowed;
+  color: #999;
+}

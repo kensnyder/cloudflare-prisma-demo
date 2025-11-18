@@ -1,0 +1,52 @@
+{
+  "name": "cloudflare-prisma-demo",
+  "version": "1.0.0",
+  "description": "Demo for presentation on Cloudflare + Prisma",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "vite build",
+    "cf-typegen": "wrangler types",
+    "deploy-check": "vite build && wrangler deploy --dry-run",
+    "deploy-stag": "npm run push-secrets:stag && npm run cf-typegen && vite build --mode staging && wrangler deploy --env ''",
+    "deploy-prod": "npm run push-secrets:prod && npm run cf-typegen && vite build && wrangler deploy --env ''",
+    "dev": "rm -Rf dist .wrangler/deploy && concurrently -k --raw 'vite' 'wrangler dev --config wrangler.dev.jsonc --port=6301'",
+    "push-secrets": "npm run push-secrets:stag && npm run push-secrets:prod && npm run push-secrets:local",
+    "push-secrets:local": "wrangler secret bulk .env",
+    "push-secrets:stag": "wrangler secret bulk .env.staging --env staging",
+    "push-secrets:prod": "wrangler secret bulk .env.production --env production",
+    "preview": "npm run build && vite preview",
+    "start": "NODE_ENV=production bun src/server/index.ts",
+    "lint": "biome lint .",
+    "format:write": "biome format --write .",
+    "format:check": "biome check .",
+    "db:gen": "bunx --bun prisma generate --no-engine",
+    "postinstall": "bun run cf-typegen && bun run db:gen",
+    "db:reset": "bunx --bun prisma migrate reset -f --skip-seed && bun run db:push && bun run db:seed",
+    "db:push": "bunx --bun prisma db push",
+    "db:seed": "bunx --bun prisma db seed"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "@prisma/extension-accelerate": "2.0.2",
+    "hono": "4.10.6",
+    "prisma": "6.19.0",
+    "react": "19.2.0",
+    "react-dom": "^19.2.0",
+    "type-fest": "5.2.0",
+    "wouter": "3.7.1",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.6",
+    "@cloudflare/vite-plugin": "1.15.0",
+    "@types/bun": "1.3.2",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "bun-types": "1.3.2",
+    "concurrently": "9.2.1",
+    "typescript": "5.9.3",
+    "vite": "7.2.2",
+    "wrangler": "4.49.0"
+  },
+  "private": true
+}
